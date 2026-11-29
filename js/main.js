@@ -125,13 +125,13 @@
     const img = el("img", { src: p.image, alt: p.name + " screenshot", loading: "lazy" });
     const tags = el("div", { class: "tags" }, p.stack.slice(0, 4).map((t) => el("span", { class: "tag", text: t })));
     $("projectsGrid").appendChild(
-      el("article", { class: "project-card reveal" }, [
+      el("a", { class: "project-card reveal", href: "project.html?id=" + encodeURIComponent(p.id), "aria-label": "View " + p.name + " project details" }, [
         img,
         el("div", { class: "project-body" }, [
           el("h3", { text: p.name }),
           el("p", { text: p.summary }),
           tags,
-          el("a", { class: "btn btn-ghost", href: "project.html?id=" + encodeURIComponent(p.id), text: "View More / Details" })
+          el("span", { class: "btn btn-ghost", text: "View More / Details" })
         ])
       ])
     );

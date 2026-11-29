@@ -153,9 +153,10 @@ h1, h2, h3 { font-family: "Space Grotesk", "Inter", sans-serif; line-height: 1.2
 .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
 .project-card {
   background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); overflow: hidden;
-  display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform .25s, border-color .25s;
+  display: flex; flex-direction: column; color: inherit; text-decoration: none; box-shadow: var(--shadow); transition: transform .25s, border-color .25s;
 }
 .project-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+.project-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .project-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--bg-alt); }
 .project-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .project-body h3 { font-size: 1.25rem; }
