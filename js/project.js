@@ -22,8 +22,14 @@
 
   const actions = el("div", { class: "detail-actions" }, [
     el("a", { class: "btn btn-primary", href: p.live, target: "_blank", rel: "noopener noreferrer", text: "Live Project" }),
-    el("a", { class: "btn btn-ghost", href: p.github, target: "_blank", rel: "noopener noreferrer", text: "GitHub Repository (Client)" })
+    el("a", { class: "btn btn-ghost", href: p.github, target: "_blank", rel: "noopener noreferrer", text: p.serverGithub ? "Client Repository" : "GitHub Repository" })
   ]);
+  if (p.serverGithub) {
+    actions.appendChild(el("a", { class: "btn btn-ghost", href: p.serverGithub, target: "_blank", rel: "noopener noreferrer", text: "Server Repository" }));
+  }
+  if (p.api) {
+    actions.appendChild(el("a", { class: "btn btn-ghost", href: p.api, target: "_blank", rel: "noopener noreferrer", text: "Server API" }));
+  }
 
   root.appendChild(back);
   root.appendChild(el("h1", { text: p.name }));

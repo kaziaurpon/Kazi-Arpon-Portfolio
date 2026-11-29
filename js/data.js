@@ -89,6 +89,47 @@ tagline:
   
   projects: [
   {
+    id: "salonbook",
+    name: "SalonBook",
+    image: "assets/salonbook-preview.jpg",
+    summary: "A salon discovery and appointment-booking platform with customer and admin workspaces.",
+    stack: ["Next.js", "React", "TypeScript", "Express", "MongoDB", "Better Auth", "Stripe"],
+    description:
+      "SalonBook helps customers discover salon services, request appointments, manage bookings and pay for confirmed visits. Its protected customer and admin workspaces support appointment management, service catalogs, customer records, image uploads and payment tracking. The Next.js client uses Better Auth for sign-in, while a separate Express API manages salon data and verifies payment webhooks.",
+    live: "https://salonbook-client-olive.vercel.app",
+    github: "https://github.com/kaziaurpon/salonbook-client",
+    serverGithub: "https://github.com/kaziaurpon/salonbook-server",
+    api: "https://salonbook-server-slxb.onrender.com",
+    challenges: [
+      "Connecting the separate client and API while verifying authenticated requests with signed identity tokens.",
+      "Keeping appointment payment status trustworthy by confirming Stripe Checkout through signed server webhooks."
+    ],
+    improvements: [
+      "Add appointment reminders and clearer booking status notifications for customers and salon administrators.",
+      "Expand service discovery with richer availability and location filters."
+    ]
+  },
+  {
+    id: "studiospace",
+    name: "StudioSpace",
+    image: "assets/studiospace-preview.jpg",
+    summary: "A marketplace that connects creators with production-ready studios listed by independent hosts.",
+    stack: ["React", "JavaScript", "Vite", "Express", "MongoDB", "JWT", "Cloudinary"],
+    description:
+      "StudioSpace helps filmmakers, photographers, podcasters, musicians and other creators find spaces for their next project. Visitors can search and filter listings, review studio details and request bookings. Hosts can manage listings and review reservations, while creators can track bookings, save studios to a wishlist, leave reviews and download booking receipts.",
+    live: "https://studiospace-client-seven.vercel.app",
+    github: "https://github.com/kaziaurpon/studiospace-client",
+    serverGithub: "https://github.com/kaziaurpon/studiospace-server",
+    challenges: [
+      "Preventing overlapping reservations by validating confirmed time slots and serializing booking conflict checks.",
+      "Securing host and creator workflows with role-aware API access and HTTP-only session cookies."
+    ],
+    improvements: [
+      "Add calendar integration and booking reminders for creators and hosts.",
+      "Expand listing discovery with map-based search and more detailed availability filters."
+    ]
+  },
+  {
     id: "bazar-dor",
     name: "Bazar-Dor",
     image: "assets/bazar-dor.png",
@@ -106,47 +147,7 @@ tagline:
       "Add price history charts so users can see how a product's price changes over weeks and months.",
       "Add price alerts and a Bangla/English language switch."
     ]
-  },
-  {
-    id: "fitlog",
-    name: "FitLog",
-    image: "assets/fitlog.png",
-    summary: "A dark-themed workout library where you build a daily plan and track exercises, minutes and calories.",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Context API", "localStorage"],
-    description:
-      "FitLog is a dark, no-nonsense gym companion. Browse a workout library, build today's plan, save lifts for later, and watch your exercises, minutes and calories add up in real time.",
-    live: "https://fitlog-by-aurpon.vercel.app",
-    github: "https://github.com/kaziaurpon/FitLog-by-Aurpon",
-    challenges: [
-      "Keeping the plan and saved lists in sync across pages and after a reload, solved with React Context and localStorage.",
-      "Updating the totals of exercises, minutes and calories instantly whenever a lift is added, completed or removed."
-    ],
-    improvements: [
-      "Add user accounts so plans sync across devices instead of living only in the browser.",
-      "Add progress history, weekly charts and custom workouts."
-    ]
-  },
-  {
-  id: "tender-package-builder",
-  name: "Tender Package Builder",
-  image: "assets/tender-package-builder.png",
-  summary: "A frontend-only web app that validates tender documents and generates a complete submission package.",
-  stack: ["React", "Vite", "JavaScript", "HTML5", "CSS3", "SHA-256 hashing"],
-  description:
-    "Tender Package Builder is a frontend-only web application for preparing, validating and generating complete tender submission packages from PDF documents. Users upload PDFs, match each file to a required document, add expiry dates where needed, and the app tracks the status of every document (Missing, Expiry Date Needed, Expired, Not Provided or OK). It detects duplicate files by content even when the filenames differ, blocks package generation until all issues are fixed, and then builds a single combined PDF with a cover page, tender information, page footers and the documents in the required order. The interface supports both English and Bangla, and all processing runs in the browser with no backend.",
-  live: "https://ai-dev-fest-2026-kazi-aurpon-4edoxhvpx-aurpon.vercel.app",
-  github: "https://github.com/kaziaurpon/AI-Dev-Fest-2026-Kazi_Aurpon",
-  challenges: [
-    "Detecting duplicate PDFs by their content instead of their filenames, which I solved with SHA-256 hashing, and preventing the same file from being matched to two different required documents.",
-    "Handling many document states (missing, expired, expiry date needed, not provided) and blocking package generation until the blocking issues are fixed, all without a backend.",
-    "Merging and processing PDFs entirely in the browser while keeping the final package in the correct order with a cover page and footers."
-  ],
-  improvements: [
-    "Save progress between sessions so users can continue a tender package later.",
-    "Let users upload their own tender requirements file instead of using a fixed one, and export a validation report.",
-    "Support scanned documents and images with OCR."
-  ]
-}// 3rd project ekhane (nicher kotha dekho)
+  }
 ],
 
   contact: {
